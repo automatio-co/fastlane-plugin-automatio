@@ -1,0 +1,9 @@
+# The lane CI runs inside real fastlane.
+lane :check do
+  text = automatio_read_page(url: "https://example.com")
+  UI.user_error!("no page text") if text.to_s.empty?
+  link = automatio_screenshot(url: "https://example.com", device: "mobile")
+  UI.user_error!("no picture link") unless link.start_with?("https://")
+  result = automatio_task(goal: "Say in one short sentence what example.com is for.")
+  UI.message("RESULT: #{result}")
+end

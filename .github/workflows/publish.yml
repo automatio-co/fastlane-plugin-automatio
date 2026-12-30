@@ -1,0 +1,16 @@
+# Publishes the version in lib/fastlane/plugin/automatio/version.rb. RubyGems trusts this workflow, so there is no key.
+name: Publish
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: rubygems
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.4" }
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with: { trusted-publisher: true, owner: "260409" }
+      - run: gem build fastlane-plugin-automatio.gemspec && gem push fastlane-plugin-automatio-*.gem
