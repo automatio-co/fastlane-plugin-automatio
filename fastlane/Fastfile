@@ -1,4 +1,6 @@
 # The lane CI runs inside real fastlane.
+require File.expand_path("../test/fake", __dir__) if ENV["AUTOMATIO_FAKE"]
+
 lane :check do
   text = automatio_read_page(url: "https://example.com")
   UI.user_error!("no page text") if text.to_s.empty?

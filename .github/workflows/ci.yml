@@ -17,7 +17,7 @@ jobs:
       - run: bundle exec fastlane check
         env:
           AUTOMATIO_API_KEY: not-a-key
-          RUBYOPT: -r./test/fake.rb
+          AUTOMATIO_FAKE: "1"
           FASTLANE_SKIP_UPDATE_CHECK: "1"
           FASTLANE_OPT_OUT_USAGE: "1"
       - run: bundle exec gem build fastlane-plugin-automatio.gemspec
