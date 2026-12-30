@@ -1,6 +1,5 @@
 source "https://rubygems.org"
 
-gemspec
 
 gem "fastlane", ">= 2.220"
 
